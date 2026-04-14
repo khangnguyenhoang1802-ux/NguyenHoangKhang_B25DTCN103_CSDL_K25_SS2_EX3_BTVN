@@ -1,0 +1,18 @@
+create database BTVN_SS2;
+
+use BTVN_SS2;
+
+-- EX3:
+CREATE TABLE CUSTOMERS (
+    CustomerID INT PRIMARY KEY,
+    FullName NVARCHAR(100) NOT NULL,
+    Email VARCHAR(100) UNIQUE NOT NULL
+);
+
+CREATE TABLE ORDERS (
+    OrderID INT PRIMARY KEY,
+    OrderDate DATETIME DEFAULT CURRENT_TIMESTAMP,
+    TotalAmount DECIMAL(18, 2) CHECK (TotalAmount >= 0),
+    CustomerID INT NOT NULL,
+    CONSTRAINT FK_Orders_Customers FOREIGN KEY (CustomerID) REFERENCES CUSTOMERS(CustomerID)
+);
